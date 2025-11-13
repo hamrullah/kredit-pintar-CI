@@ -1,0 +1,208 @@
+<link rel="stylesheet" href="<?php echo base_url(); ?>assets/css/custom.css">
+<style type="text/css">
+  .txtedit {
+    display: none;
+    width: 98%;
+  }
+</style>
+<style type="text/css">
+  .table_zonasi td {
+    padding: 0rem;
+
+  }
+
+  .editor {
+    display: none;
+  }
+
+  .text-error {
+    font-size: 12px;
+    font-style: italic;
+    color: red;
+    letter-spacing: 0.7px;
+    margin-top: 5px;
+  }
+
+  .mandatory {
+    font-size: 15px;
+    color: red;
+  }
+
+  #search-target {
+    left: 165px;
+  }
+
+  .select2-results__option {
+    font-family: 'Source Sans Pro', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol';
+    font-size: 15px;
+    color: #495057;
+  }
+
+  .select2-selection__choice {
+    font-family: 'Source Sans Pro', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol';
+    font-size: 15px;
+    color: #495057;
+  }
+</style>
+
+<div class="content-header">
+  <div class="container-fluid" style="margin-top: 0px;">
+    <div class="row mb-2">
+      <div class="col-lg-4">
+        <ol class="breadcrumb">
+          <li class="breadcrumbs-joy"><a style="font-family: 'Source Sans Pro',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif,'Apple Color Emoji','Segoe UI Emoji','Segoe UI Symbol'; font-size: 32px;  font-weight: bold;" href="#"><?php echo $title; ?></a></li>
+        </ol>
+      </div>
+      <div class="col-lg-8">
+          <?php if ($this->session->userdata('role') == "SUPER ADMIN") : ?>
+<!--              <div class="row float-right">-->
+<!--                  <a href="--><?php //echo base_url('Zonasi/addZonasi?ts=BSB') ?><!--">-->
+<!--                      <button type="button" class="btn btn-default btn-sm">-->
+<!--                          <i class="fa fa-add" aria-hidden="true"></i> Add Zonasi BSB-->
+<!--                      </button>-->
+<!--                  </a>-->
+<!--                  &nbsp;-->
+<!--                  <a href="--><?php //echo base_url('Zonasi/addZonasi?ts=BST') ?><!--">-->
+<!--                      <button type="button" class="btn btn-default btn-sm">-->
+<!--                          <i class="fa fa-add" aria-hidden="true"></i> Add Zonasi BST-->
+<!--                      </button>-->
+<!--                  </a>-->
+<!--              </div>-->
+          <?php endif ?>
+      </div>
+    </div>
+  </div>
+</div>
+
+<section class="content">
+  <div class="container-fluid">
+    <div class="row">
+      <div class="col-md-12">
+        <div class="card card-secondary card-outline card-outline-tabs">
+          <div class="card-body">
+            <div class="tab-content" id="custom-tabs-one-tabContent">
+              <div class="tab-pane fade show active" id="custom-tabs-one-home" role="tabpanel" aria-labelledby="custom-tabs-one-home-tab">
+                <div class="col-lg-12">
+                  <div class="row">
+
+                    <div class="col-md-2">
+                      <input type="text" class="form-control form-control-sm" id="code_manifest" name="code_manifest" placeholder="Parameter">
+                    </div>
+                    <div class="col-md-2">
+                      <div class="form-group">
+                        <select class="form-control form-control-sm" name="status" id="id_filter">
+                          <option value="">--Filter Lokasi--</option>
+                          <option value="1">Provinsi</option>
+                          <option value="2">Kabupaten</option>
+                        </select>
+                      </div>
+                    </div>
+                    <div class="col-md-2">
+                      <button type="submit" class="btn btn-custon-four btn-default btn-sm" id="filter-data">
+                        <i class="fa fa-filter" aria-hidden="true"></i> Search
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <!-- /.card -->
+        </div>
+      </div>
+    </div>
+    <?php echo $this->session->flashdata('notice'); ?>
+    <div class="row">
+      <div class="col-md-12">
+        <div class="row">
+          <div class="col-md-12">
+            <div class="card">
+              <div class="card-body p-0">
+                <div class="table-responsive">
+                  <table class="table table-striped projects table_zonasi" id="data">
+                    <thead>
+                      <tr style="font-size: 12px; vertical-align: top">
+                        <th data-field="id" class="no">No</th>
+                        <th data-field="name" width="10%" data-editable="true" class="warehouse">Tipe</th>
+                        <th data-field="name" width="10%" data-editable="true" class="warehouse">Provinsi</th>
+                        <th data-field="name" data-editable="true" class="warehouse">Kabupaten</th>
+                        <th data-field="name" data-editable="true" class="warehouse">Total</th>
+                        <th data-field="name" data-editable="true" class="warehouse">Total Paket</th>
+                        <th data-field="name" data-editable="true" class="warehouse">Total Paket BO</th>
+                        <th data-field="name" data-editable="true" class="warehouse">Total Paket Kel</th>
+                        <th data-field="name" data-editable="true" class="warehouse">Total Paket BO</th>
+                        <th data-field="name" data-editable="true" class="warehouse">Total Paket Kel</th>
+                        <th data-field="name" data-editable="true" class="warehouse"></th>
+                      </tr>
+                    </thead>
+                    <tbody></tbody>
+                  </table>
+                </div>
+                <div class="card-tools text-center" id="pagination"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="modalimport" class="modal modal-edu-general FullColor-popup-DangerModal fade" role="dialog">
+      <div class="modal-dialog">
+        <div class="modal-content">
+          <div class="modal-close-area modal-close-df">
+            <a class="close" data-dismiss="modal" href="#" style="margin: 1rem 1rem 0 0;"><i class="fa fa-times"></i></a>
+          </div>
+          <div class="modal-body">
+            <form method="POST" action="<?php echo base_url() ?>zonasi/upload" enctype="multipart/form-data">
+              <div class="form-group">
+                <label for="exampleInputEmail1">Import Master Zonasi</label>
+                <input accept=".xlsx" type="file" name="file" class="form-control">
+              </div>
+          </div>
+          <div class="modal-footer">
+            <button type="submit" class="btn btn-success">Import</button>
+          </div>
+          </form>
+        </div>
+      </div>
+    </div>
+    <div id="konfirmasi_hapus" class="modal modal-edu-general FullColor-popup-DangerModal fade" role="dialog">
+      <div class="modal-dialog">
+        <div class="modal-content">
+          <div class="modal-close-area modal-close-df">
+            <a class="close" data-dismiss="modal" href="#" style="margin: 1rem 1rem 0 0;"><i class="fa fa-times"></i></a>
+          </div>
+          <div class="modal-body">
+            <span class="educate-icon educate-warning modal-check-pro information-icon-pro"></span>
+            <h2>Warning</h2>
+            <p style="font-size: 18px;">
+              <span id="modal-message"></span><b id="modal-name"></b><span>?</span>
+            </p>
+          </div>
+          <div class="modal-footer">
+            <a class="btn btn-danger btn-ok" style="background-color: red; cursor:pointer;" id="hapus_data">Submit</a>
+            <a class="btn btn-primary" style=" cursor:pointer;" data-dismiss="modal">Cancel</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+</section>
+<script src="https://unpkg.com/sweetalert/dist/sweetalert.min.js"></script>
+<script src="<?php echo base_url(); ?>assets/js/jquery-1.11.1.min.js"></script>
+<script src="<?php echo base_url(); ?>assets/testing/plugins/jquery/jquery.min.js"></script>
+<script src="<?php echo base_url(); ?>assets/testing/dist/js/adminlte.min.js"></script>
+<script src="<?php echo base_url(); ?>assets/js/jquery-ui.js" type="text/javascript"></script>
+<script src="http://ajax.googleapis.com/ajax/libs/jquery/1.9.1/jquery.js"></script>
+<script type="text/javascript" src="<?php echo base_url(); ?>assets/testing/plugins/select2/js/select2.min.js?>"></script>
+<script type="text/javascript" src="<?php echo base_url(); ?>assets/js/bootbox/bootbox.min.js"></script>
+<script src="<?php echo base_url(); ?>assets/js-data/dashboard-bulog/get-index.js" id="date" data-start="<?php echo date('d-m-Y', strtotime($start)); ?>" data-end="<?php echo date('d-m-Y', strtotime($end)); ?>"></script>
+
+<script type="text/javascript">
+  var base_url = "<?php echo base_url() ?>";
+</script>
+<script type="text/javascript">
+  setTimeout(function() {
+    $("div.alert").remove();
+  }, 15000);
+</script>
